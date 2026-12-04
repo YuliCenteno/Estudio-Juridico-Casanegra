@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/tooltip";
 
 function WhatsAppButton() {
-  const whatsappNumber = '543516506222';
+  const whatsappNumber = '543512016540';
   const message = encodeURIComponent('Hola Estudio Jurídico Casanegra & Asociados, me gustaría solicitar una consulta especializada.');
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
 

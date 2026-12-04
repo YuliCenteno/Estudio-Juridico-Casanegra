@@ -23,14 +23,13 @@ function Header() {
     setIsDropdownOpen(false);
   }, [location.pathname, location.hash]);
 
-  // Lista de items de navegación principal
   const navLinks = [
-    { path: '/', label: 'Home' },
+    { path: '/', label: 'Inicio' },
     { path: '/nosotros', label: 'Nosotros' },
-    { path: '/areas', label: 'Áreas de Práctica' },
+    { path: '/areas', label: 'Áreas' },
     {
       path: '/ciudadanias-migratorio',
-      label: 'Ciudadanías y Migratorio',
+      label: 'Migratorio',
       hasDropdown: true,
       subItems: [
         { path: '/ciudadanias-migratorio', label: 'Trámites Generales' },
@@ -38,9 +37,24 @@ function Header() {
       ]
     },
     { path: '/inversiones', label: 'Inversiones' },
-    { path: '/articulos', label: 'Articulos' },
+    { path: '/services#corresponsalia', label: 'Corresponsalía' },
+    { path: '/articulos', label: 'Artículos' },
     { path: '/contacto', label: 'Contacto' }
   ];
+
+  const checkIsActive = (link) => {
+    const currentFullPath = `${location.pathname}${location.hash}`;
+    if (link.path.includes('#')) {
+      return currentFullPath === link.path;
+    }
+    if (link.path === '/services') {
+      return location.pathname === '/services' && location.hash !== '#corresponsalia';
+    }
+    return (
+      location.pathname === link.path ||
+      (link.subItems && link.subItems.some((sub) => sub.path === location.pathname))
+    );
+  };
 
   return (
     <header
@@ -51,33 +65,37 @@ function Header() {
       }`}
     >
       <nav className="container-custom">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-4 group z-50 relative">
-            <div className={`w-10 h-10 rounded-lg flex items-center justify-center transition-colors duration-300 ${isScrolled ? 'bg-primary text-primary-foreground' : 'bg-primary text-primary-foreground'}`}>
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-3 group z-50 relative shrink-0">
+            <div className="w-10 h-10 rounded-lg flex items-center justify-center transition-colors duration-300 bg-primary text-primary-foreground">
               <Scale className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
-              <span className={`text-xl md:text-2xl font-serif leading-none transition-colors duration-300 ${isScrolled ? 'text-primary' : 'text-primary'}`}>Casanegra & Asociados</span>
-              <span className={`text-[10px] md:text-xs font-medium tracking-[0.2em] uppercase mt-1 transition-colors duration-300 ${isScrolled ? 'text-muted-foreground' : 'text-primary/70'}`}>Estudio Jurídico</span>
+              <span className="text-lg md:text-xl font-serif leading-none whitespace-nowrap text-primary">
+                Casanegra &amp; Asociados
+              </span>
+              <span className="text-[10px] font-medium tracking-[0.2em] uppercase mt-1 whitespace-nowrap text-primary/70">
+                Estudio Jurídico
+              </span>
             </div>
           </Link>
 
           {/* MENÚ DE ESCRITORIO */}
-          <div className="hidden xl:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-4 2xl:gap-6">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.path || (link.subItems && link.subItems.some(sub => sub.path === location.pathname));
+              const isActive = checkIsActive(link);
 
               if (link.hasDropdown) {
                 return (
                   <div
                     key={link.path}
-                    className="relative group"
+                    className="relative group shrink-0"
                     onMouseEnter={() => setIsDropdownOpen(true)}
                     onMouseLeave={() => setIsDropdownOpen(false)}
                   >
                     <Link
                       to={link.path}
-                      className={`text-sm font-medium transition-colors relative px-2 py-1 flex items-center gap-1 ${
+                      className={`text-sm font-medium whitespace-nowrap transition-colors relative px-1.5 py-1 flex items-center gap-1 ${
                         isActive 
                           ? 'text-primary' 
                           : 'text-foreground/80 hover:text-primary'
@@ -94,7 +112,6 @@ function Header() {
                       )}
                     </Link>
 
-                    {/* Desplegable en Hover */}
                     <AnimatePresence>
                       {isDropdownOpen && (
                         <motion.div
@@ -108,7 +125,7 @@ function Header() {
                             <Link
                               key={sub.path}
                               to={sub.path}
-                              className={`block px-4 py-2.5 text-sm transition-colors ${
+                              className={`block px-4 py-2.5 text-sm whitespace-nowrap transition-colors ${
                                 location.pathname === sub.path
                                   ? 'bg-primary/10 text-primary font-medium'
                                   : 'text-foreground/80 hover:bg-muted hover:text-primary'
@@ -128,7 +145,7 @@ function Header() {
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-medium transition-colors relative px-2 py-1 ${
+                  className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors relative px-1.5 py-1 ${
                     isActive 
                       ? 'text-primary' 
                       : 'text-foreground/80 hover:text-primary'
@@ -150,7 +167,7 @@ function Header() {
           <Button
             variant="ghost"
             size="icon"
-            className="xl:hidden z-50 relative text-primary hover:bg-primary/10"
+            className="xl:hidden z-50 relative text-primary hover:bg-primary/10 shrink-0"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -170,7 +187,7 @@ function Header() {
             >
               <div className="container-custom py-6 flex flex-col gap-2">
                 {navLinks.map((link) => {
-                  const isActive = location.pathname === link.path;
+                  const isActive = checkIsActive(link);
 
                   if (link.hasDropdown) {
                     return (
@@ -185,7 +202,6 @@ function Header() {
                         >
                           {link.label}
                         </Link>
-                        {/* Sub-items indentados para Mobile */}
                         <div className="pl-6 flex flex-col gap-1 border-l-2 border-border/50 ml-4 my-1">
                           {link.subItems.map((sub) => (
                             <Link

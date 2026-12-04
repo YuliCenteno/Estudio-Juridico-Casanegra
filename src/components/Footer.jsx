@@ -46,7 +46,6 @@ function Footer() {
                   <Phone className="w-4 h-4 text-primary" />
                 </div>
                 <div className="flex flex-col gap-1 pt-1">
-                  <a href="tel:+543516506222" className="hover:text-primary transition-colors">+54 351 650 6222</a>
                   <a href="tel:+543512016540" className="hover:text-primary transition-colors">+54 351 201 6540</a>
                 </div>
               </li>
@@ -77,6 +76,8 @@ function Footer() {
               <li><Link to="/ciudadanias-migratorio" className="text-muted-foreground hover:text-primary transition-colors">Ciudadanias</Link></li>
               <li><Link to="/ciudadanias-migratorio" className="text-muted-foreground hover:text-primary transition-colors">Migratorio</Link></li>
               <li><Link to="/inversiones" className="text-muted-foreground hover:text-primary transition-colors">Inversiones</Link></li>
+              <li><Link to="/derecho-inmobiliario" className="text-muted-foreground hover:text-primary transition-colors">Derecho Inmobiliario</Link></li>
+              <li><Link to="/services#corresponsalia" className="text-muted-foreground hover:text-primary transition-colors">Corresponsalía</Link></li>
             </ul>
           </div>
 

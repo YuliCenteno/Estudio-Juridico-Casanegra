@@ -10,11 +10,11 @@ function ContactPage() {
   return <>
       <Helmet>
         <title>Contacto | Estudio Jurídico Casanegra</title>
-        <meta name="description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 650 6222. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
+        <meta name="description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 201 6540. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
         <link rel="canonical" href="https://estudiocasanegra.com/contacto" />
         
         <meta property="og:title" content="Contacto | Estudio Jurídico Casanegra" />
-        <meta property="og:description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 650 6222. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
+        <meta property="og:description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 201 6540. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
         <meta property="og:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
         <meta property="og:url" content="https://estudiocasanegra.com/contacto" />
         <meta property="og:type" content="website" />
@@ -23,7 +23,7 @@ function ContactPage() {
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contacto | Estudio Jurídico Casanegra" />
-        <meta name="twitter:description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 650 6222. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
+        <meta name="twitter:description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 201 6540. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
         <meta name="twitter:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
       </Helmet>
 
@@ -63,7 +63,7 @@ function ContactPage() {
                   </div>
                   <div>
                     <h2 className="font-semibold text-primary text-sm uppercase tracking-wider mb-1">Teléfono</h2>
-                    <p className="text-muted-foreground text-sm">+54 351 650 6222 / +54 351 201 6540</p>
+                    <p className="text-muted-foreground text-sm">+54 351 201 6540</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-4 justify-center md:justify-start">
