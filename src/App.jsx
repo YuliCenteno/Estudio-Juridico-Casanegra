@@ -16,6 +16,7 @@ import TermsPage from './pages/TermsPage';
 import NosotrosPage from './pages/NosotrosPage';
 import ArticulosPage from './pages/ArticulosPage';
 import ArticuloPage from './pages/ArticuloPage';
+import LucroCesanteExpropiacionesPage from './pages/LucroCesanteExpropiacionesPage';
 import CiudadaniaInversionPage from './pages/CiudadaniaInversionPage';
 import DefensaConsumidorPage from './pages/DefensaConsumidorPage';
 import DerechoInmobiliarioPage from './pages/DerechoInmobiliarioPage';
@@ -100,6 +101,10 @@ function App() {
         <Route path="/contacto" element={<ContactPage />} />
         <Route path="/terminos" element={<TermsPage />} />
         <Route path="/articulos" element={<ArticulosPage />} />
+        <Route
+          path="/articulos/lucro-cesante-expropiaciones"
+          element={<LucroCesanteExpropiacionesPage />}
+        />
         <Route
           path="/articulos/zurko-provincia-art-regulacion-honorarios"
           element={<ZurkoProvinciaARTPage />}

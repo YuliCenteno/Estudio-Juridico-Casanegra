@@ -10,14 +10,23 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 function ArticulosPage() {
   const articles = [
     {
-  slug: '/articulos/fallo-alianza-frente-civico-instituciones-democraticas', // O el link al PDF/Drive donde lo alojes
-  isCustomLink: true,
-  title: 'El fallo «Alianza Frente Cívico»: Garantía para el funcionamiento de las instituciones democráticas',
-  excerpt:
-    'Análisis de doctrina del Dr. Francisco Casanegra sobre la resolución del Tribunal Superior de Justicia de Córdoba en materia de escrutinio, procesos electorales e instituciones democráticas.',
-  category: 'Doctrina · Derecho Electoral',
-  date: '18 Oct 2007'
-  },
+      slug: '/articulos/lucro-cesante-expropiaciones',
+      isCustomLink: true,
+      title: 'El lucro cesante en las expropiaciones',
+      excerpt:
+        'Análisis de Francisco José Casanegra en Hoy Día Córdoba sobre la incorporación del lucro cesante en expropiaciones del Estado Nacional, el tope del 30% y la vigencia de la Ley 6394 en Córdoba.',
+      category: 'Derecho Administrativo',
+      date: '27 Nov 2026'
+    },
+    {
+      slug: '/articulos/fallo-alianza-frente-civico-instituciones-democraticas', // O el link al PDF/Drive donde lo alojes
+      isCustomLink: true,
+      title: 'El fallo «Alianza Frente Cívico»: Garantía para el funcionamiento de las instituciones democráticas',
+      excerpt:
+        'Análisis de doctrina del Dr. Francisco Casanegra sobre la resolución del Tribunal Superior de Justicia de Córdoba en materia de escrutinio, procesos electorales e instituciones democráticas.',
+      category: 'Doctrina · Derecho Electoral',
+      date: '18 Oct 2007'
+    },
     {
       slug: '/defensa-del-consumidor',
       isCustomLink: true,
@@ -34,7 +43,7 @@ function ArticulosPage() {
         'Zurko c/ Provincia ART: honorarios por actuación ante comisiones médicas',
       excerpt:
         'Reseña de la Sentencia 77 de la Cámara Octava de Córdoba sobre regulación de honorarios, inoficiosidad de la tarea y alcance del artículo 112.',
-      category: 'Derecho Laboral · Riesgos del Trabajo',
+      category: 'Derecho Laboral',
       date: '14 May 2021'
     },
     {
@@ -198,12 +207,12 @@ function ArticulosPage() {
                   className="flex flex-col h-full bg-card border border-border/50 rounded-2xl overflow-hidden hover:shadow-lg transition-all duration-300 group"
                 >
                   <div className="p-6 flex flex-col h-full">
-                    <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center justify-between gap-3 mb-4">
                       <span className="text-xs font-medium bg-sky-500/20 text-sky-200 border border-sky-400/30 px-3 py-1 rounded-full">
                         {article.category}
                       </span>
-                      <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                        <Calendar className="w-3 h-3" />
+                      <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0 whitespace-nowrap">
+                        <Calendar className="w-3 h-3 shrink-0" />
                         <span>{article.date}</span>
                       </div>
                     </div>
