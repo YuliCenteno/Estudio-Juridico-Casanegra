@@ -2,14 +2,29 @@ import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { useLocation, Link } from 'react-router-dom';
-import { 
-  Building2, Leaf, Shovel as Pickaxe, Map, 
+import {
+  Building2, Leaf, Shovel as Pickaxe, Map,
   TrendingUp, Globe2, Calculator, Users, Scale, Wallet, Briefcase, Ship,
-  ShoppingBag, Handshake, Home, ArrowRight
+  ShoppingBag, Handshake, Home, ArrowRight, ChevronDown
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+
+const FAQS = [
+  {
+    q: '¿Qué áreas de práctica jurídica cubre el estudio en Córdoba?',
+    a: 'El estudio brinda asesoramiento y representación en Derecho Administrativo, Ambiental, Minero, Urbanístico, Inmobiliario, del Inversor, Ciudadanías y Migraciones, Tributario, Societario, Concursal, Penal, Gestión de Cobranzas, Aduanero, del Consumo y Lealtad Comercial.'
+  },
+  {
+    q: '¿Qué especialidades cuentan con páginas dedicadas en el sitio?',
+    a: 'Podés profundizar directamente en las secciones de Derecho Inmobiliario (/derecho-inmobiliario), Ciudadanías y Derecho Migratorio (/ciudadanias-migratorio), Ciudadanía por Inversión (/ciudadania-argentina-por-inversion) y Defensa del Consumidor (/defensa-del-consumidor).'
+  },
+  {
+    q: '¿Cómo orientar una consulta cuando un caso involucra más de un área del derecho?',
+    a: 'Muchas operaciones o conflictos —como desarrollos inmobiliarios, inversiones, comercio exterior o relaciones con la Administración Pública— combinan aspectos administrativos, tributarios, societarios o contractuales; podés escribirnos desde la sección de contacto para evaluar el enfoque integral del caso.'
+  }
+];
 
 function AreasPage() {
   const location = useLocation();
@@ -228,6 +243,38 @@ function AreasPage() {
     }
   ];
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://estudiocasanegra.com/areas#service',
+    name: 'Áreas de Práctica Jurídica en Córdoba',
+    serviceType: practiceAreas.map((area) => area.title),
+    description:
+      'Áreas de práctica del Estudio Jurídico Casanegra: derecho inmobiliario, administrativo, ambiental, urbanístico, minero, migratorio, ciudadanías, tributario, societario, concursal, penal, del consumo y lealtad comercial en Córdoba.',
+    url: 'https://estudiocasanegra.com/areas',
+    provider: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Provincia de Córdoba, Argentina'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/areas#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
@@ -247,6 +294,9 @@ function AreasPage() {
         <meta name="twitter:title" content="Áreas de Práctica | Estudio Jurídico Casanegra" />
         <meta name="twitter:description" content="Áreas de práctica del Estudio Jurídico Casanegra: derecho inmobiliario, administrativo, ambiental, urbanístico, minero, migratorio, ciudadanías, tributario, societario, concursal, penal, del consumo y lealtad comercial en Córdoba." />
         <meta name="twitter:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
+
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -311,6 +361,32 @@ function AreasPage() {
                     )}
                   </div>
                 </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+        <section id="preguntas-frecuentes" className="section-spacing bg-muted/30 border-t border-border/50 scroll-mt-32">
+          <div className="container-custom max-w-4xl">
+            <h2 className="text-3xl font-serif text-primary text-center mb-10">
+              Preguntas Frecuentes
+            </h2>
+
+            <div className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-card border border-border rounded-2xl p-6 transition-all"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    {faq.a}
+                  </p>
+                </details>
               ))}
             </div>
           </div>

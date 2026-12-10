@@ -1,16 +1,80 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
+import { ChevronDown } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
+const ARTICLE_URL = 'https://estudiocasanegra.com/articulos/tasa-estadistica';
+const ARTICLE_IMAGE =
+  'https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif';
+
 function ArticuloPage() {
+  const faqs = [
+    {
+      q: '¿Por qué se cuestiona constitucionalmente el aumento de la Tasa de Estadística por decreto?',
+      a: 'Porque el principio de reserva de ley en materia tributaria exige que los elementos esenciales del tributo sean fijados por ley formal del Congreso y no mediante delegaciones amplias o prórrogas por decreto sin pautas precisas, además de debatirse su proporcionalidad frente al costo real del servicio y el artículo VIII del GATT.'
+    },
+    {
+      q: '¿Qué criterios discutieron los fallos Dass Argentina, Colgate Palmolive y Sport Icon?',
+      a: 'En Dass Argentina y Colgate Palmolive se debatió la validez de la delegación del artículo 764 del Código Aduanero y de los decretos que elevaron la alícuota por encima del 0,5% (bajo la doctrina de Camaronera Patagónica), mientras que en Sport Icon se rechazó una medida cautelar por superponerse con el análisis de fondo de la constitucionalidad.'
+    },
+    {
+      q: '¿Cuál es la vía judicial habitual para reclamar y cómo se restituyen las sumas abonadas en exceso?',
+      a: 'El artículo destaca la acción declarativa de inconstitucionalidad —sin cautelares que coincidan con el fondo— para plantear la inconstitucionalidad y pedir la restitución de lo cobrado en exceso sobre el 0,5% más intereses; la devolución judicial se canaliza mediante cuenta judicial/depósito en Aduana y transferencia a la cuenta del importador, no como saldo en el Sistema Malvina.'
+    }
+  ];
+
+  const schemaData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${ARTICLE_URL}#article`,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': ARTICLE_URL
+        },
+        headline:
+          'Tasa de Estadística Argentina ante la reserva de ley: entre la retribución de servicios y la recaudación aduanera',
+        description:
+          'Análisis jurídico sobre la Tasa de Estadística Argentina ante la reserva de ley, su naturaleza tributaria, los fallos Dass Argentina y Colgate Palmolive, el GATT y los decretos 332/2019, 901/2021 y 1140/2024.',
+        image: ARTICLE_IMAGE,
+        datePublished: '2026-09-01',
+        inLanguage: 'es-AR',
+        articleSection: 'Derecho Aduanero',
+        author: {
+          '@type': 'Person',
+          '@id': 'https://estudiocasanegra.com/#francisco-casanegra',
+          name: 'Francisco José Casanegra',
+          jobTitle: 'Abogado. Magíster en Derecho Administrativo.',
+          url: 'https://www.linkedin.com/in/francisco-casanegra-610413191/'
+        },
+        publisher: {
+          '@id': 'https://estudiocasanegra.com/#legalservice'
+        }
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${ARTICLE_URL}#faq`,
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a
+          }
+        }))
+      }
+    ]
+  };
+
   return (
     <>
       <Helmet>
         <title>
-          TASA DE ESTADÍSTICA ARGENTINA ANTE LA RESERVA DE LEY | Casanegra & Asociados
+          TASA DE ESTADÍSTICA ARGENTINA ANTE LA RESERVA DE LEY | Casanegra &amp; Asociados
         </title>
 
         <meta
@@ -18,10 +82,7 @@ function ArticuloPage() {
           content="Análisis jurídico sobre la Tasa de Estadística Argentina ante la reserva de ley, su naturaleza tributaria, los fallos Dass Argentina y Colgate Palmolive, el GATT y los decretos 332/2019, 901/2021 y 1140/2024."
         />
 
-        <link
-          rel="canonical"
-          href="https://estudiocasanegra.com/articulos/tasa-estadistica"
-        />
+        <link rel="canonical" href={ARTICLE_URL} />
 
         <meta
           property="og:title"
@@ -33,20 +94,15 @@ function ArticuloPage() {
           content="Entre la retribución de servicios y la recaudación aduanera."
         />
 
-        <meta
-          property="og:image"
-          content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif"
-        />
-        <meta
-          property="og:url"
-          content="https://estudiocasanegra.com/articulos/tasa-estadistica"
-        />
+        <meta property="og:image" content={ARTICLE_IMAGE} />
+        <meta property="og:url" content={ARTICLE_URL} />
 
         <meta property="og:type" content="article" />
         <meta
           property="og:site_name"
           content="Estudio Jurídico Casanegra & Asociados"
         />
+        <meta property="og:locale" content="es_AR" />
 
         <meta name="twitter:card" content="summary_large_image" />
 
@@ -59,10 +115,9 @@ function ArticuloPage() {
           name="twitter:description"
           content="Entre la retribución de servicios y la recaudación aduanera."
         />
-        <meta
-          name="twitter:image"
-          content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif"
-        />
+        <meta name="twitter:image" content={ARTICLE_IMAGE} />
+
+        <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
 
       <Header />
@@ -119,7 +174,7 @@ function ArticuloPage() {
             <article className="bg-white border border-border/60 rounded-2xl p-6 sm:p-10 md:p-14 shadow-xl backdrop-blur-sm space-y-6 text-blue-900 text-base md:text-lg leading-relaxed">
               
               <p className="leading-relaxed">
-                1. Como señala Basaldúa[1] siempre fue de gran interés para los estados el conocimiento de las mercaderías que importan y exportan y los tributos que se perciben por dicho motivo.
+1. Como señala Basaldúa[1] siempre fue de gran interés para los estados el conocimiento de las mercaderías que importan y exportan y los tributos que se perciben por dicho motivo.
 La institución más idónea para conocer lo que ingresa y lo que egresa de un estado es la Aduana, por esa razón las autoridades le asignaron esa función[2].
               </p>
 
@@ -132,7 +187,7 @@ La institución más idónea para conocer lo que ingresa y lo que egresa de un e
               </p>
 
               <p className="leading-relaxed">
-                2. El tributo que percibe la Administración mediante el servicio de estadística es una tasa, y  a diferencia del impuesto, se exige que el estado organice o servicio o prestación a cambio de la tasa y lo ponga a disposición del sujeto pasivo, quienes deben pagarlo de manera obligatoria aunque no lo utilicen.[4]
+2. El tributo que percibe la Administración mediante el servicio de estadística es una tasa, y  a diferencia del impuesto, se exige que el estado organice o servicio o prestación a cambio de la tasa y lo ponga a disposición del sujeto pasivo, quienes deben pagarlo de manera obligatoria aunque no lo utilicen.[4]
               </p>
 
               <p className="leading-relaxed">
@@ -140,7 +195,7 @@ La institución más idónea para conocer lo que ingresa y lo que egresa de un e
               </p>
 
               <p className="leading-relaxed">
-                3.  La tasa de estadística es percibida con motivo de determinadas importaciones para consumo y tiene su fuente inmediata en los artículos 762 a 766 del Código Aduanero[6]. 
+3.  La tasa de estadística es percibida con motivo de determinadas importaciones para consumo y tiene su fuente inmediata en los artículos 762 a 766 del Código Aduanero[6]. 
 La Constitución Nacional atribuye al Congreso la imposición de contribuciones (arts. 4, 17, 52 y 75, incs. 1 y 2). La Corte Suprema ha sostenido de manera constante que la legalidad comprende la creación del tributo y sus elementos esenciales: hecho imponible, sujetos, base, alícuota y exenciones.
               </p>
 
@@ -150,7 +205,7 @@ La Constitución Nacional atribuye al Congreso la imposición de contribuciones 
 
               <div className="pt-6 border-t border-border/40">
                 <h2 className="font-serif text-2xl md:text-3xl font-semibold text-blue-900 mb-6 leading-snug">
-                  4.  Las Normas en crisis: Los Decretos 332/2019 (vigente hasta el 31/12/2019), 901/21 (vigente hasta el 31/12/2024) , y 1140/2024 (vigente de 31/12/2024 hasta 21/12/2027):
+4.  Las Normas en crisis: Los Decretos 332/2019 (vigente hasta el 31/12/2019), 901/21 (vigente hasta el 31/12/2024) , y 1140/2024 (vigente de 31/12/2024 hasta 21/12/2027):
                 </h2>
                 
                 <div className="space-y-6">
@@ -384,105 +439,34 @@ La Constitución Nacional atribuye al Congreso la imposición de contribuciones 
                   <p className="leading-relaxed">
                     La jurisprudencia aplica indexación sobre los montos a devolver, pero el ajuste resulta bajo en relación a la inflación acumulada desde 2019. Es un dato relevante para quien evalúe la ecuación económica del litigio. Por eso, ya hay estudios reclamando también sobre la cuestión de los intereses.
                   </p>
-                  <p className="leading-relaxed">
-                    Desde 2022, la jurisprudencia que ordena devoluciones se ha ido consolidando. Sin embargo, los primeros casos tardaron considerablemente en resolverse. Las medidas cautelares para evitar el pago futuro no están prosperando actualmente, por lo que la vía más efectiva es la acción de repetición: reclamar lo ya pagado.
-                  </p>
+                  <p className="leading-relaxed"></p>
                 </div>
               </div>
-
-              <div className="pt-6 border-t border-border/40">
-                <h2 className="font-serif text-2xl md:text-3xl font-semibold text-blue-900 mb-6 leading-snug">
-                  <strong>9. Aspectos Probatorios:</strong>
-                </h2>
-
-                <div className="space-y-6">
-                  <p className="leading-relaxed">
-                    La prueba debe distribuirse de manera compatible con la disponibilidad de la información. El importador puede acreditar los despachos, los montos pagados y la incidencia del porcentaje sobre sus operaciones; en cambio, la estructura de costos, la asignación presupuestaria y el destino de la recaudación se encuentran principalmente bajo control estatal. Exigir al particular una demostración acabada de datos que la Administración no pública podría tornar ilusorio el control judicial. Resulta más equilibrado imponer al actor la formulación de un agravio concreto y, una vez superado ese umbral, requerir al Estado que justifique técnicamente la proporcionalidad del gravamen.
-                  </p>
-                  <p className="leading-relaxed">
-                    En la disidencia del fallo Dass S.R.L. se expresa que: <strong>“…la actora sólo ofreció y acompañó como prueba los despachos de importación para consumo oficializados de los cuales surge el pago cuestionado, en que su línea argumental adolece de solidez suficiente para habilitar un examen acerca de la razonabilidad del aumento de la alícuota de la tasa de estadística en función de la prestación del servicio efectivamente proporcionado. Sucede, prosigue el voto, que no se aportan datos que permitan evaluar el aspecto económico involucrado</strong>
-                  </p>
-                  <p className="leading-relaxed">
-                    Quien impugna debe individualizar los pagos y, cuando su argumento exceda la ausencia de ley formal, aportar elementos que permitan evaluar la desproporción económica.
-                  </p>
-                  <p className="leading-relaxed">
-                    La solución más consistente exige separar entre los despachos correspondientes a cada decreto de manera cronológica.
-                  </p>
-                </div>
-              </div>
-
-              <div className="pt-6 border-t border-border/40">
-                <h2 className="font-serif text-2xl md:text-3xl font-semibold text-blue-900 mb-6 leading-snug">
-                  <strong>10: Conclusión:</strong>
-                </h2>
-                <div className="space-y-6">
-                  <p className="leading-relaxed">
-                    Considero viable la presentación de acciones declarativas de inconstitucionalidad solicitando la inconstitucionalidad de los decretos N° 1057/20, y N° 901/2, y N° 1140/24, y la posterior ampliación de la demanda solicitando la restitución de lo abonado en exceso, más intereses y costas.
-                  </p>
-                  <p className="leading-relaxed">
-                    Existen razones para litigar en estos casos por el gravámen y perjuicio económico que ocasionó, ocasiona, y ocasionará a las empresas importadoras el pago excesivo en materia de tasa estadística, por la violación expresa del principio de legalidad en materia tributaria, contando con dos fallos de Cámaras Federales favorables.
-                  </p>
-                </div>
-              </div>
-
-              {/* Separador */}
-              <div className="py-4 text-center text-blue-300 font-mono tracking-widest">
-                ---
-              </div>
-
-              {/* Citas y Referencias */}
-              <div className="pt-6 border-t border-border/40 text-xs md:text-sm text-blue-800 space-y-3 font-mono leading-relaxed bg-blue-50/60 p-6 rounded-xl">
-                <p>
-                  [1] Con cita a Aristóteles Basaldúa, Xavier, Tributos al Comercio Exterior, Segunda Edición Ampliada y Actualizada, con prólogo De Guillermo Pablo Galli, título IV, página 405.
-                </p>
-                <p>[2] Ibid.</p>
-                <p>
-                  [3] Países como Francia e Inglaterra lo comenzaron a asignar esta función en el Siglo XVIII, y Suiza hace más de cien años incorporó el cobro de un derecho de estadística a todas las mercaderías que cruzan una línea aduanera, Cfr: “Código Aduanero Comentado”, por Mario Alsina, y otros, t. II, artículos 466 al 819, capítulo IV, “La denominada tasa estadística” página 354, Abeledo Perrot, Buenos aires, año 2011.
-                </p>
-                <p>
-                  [4] CSJN, “Frigorífico Compañía Swift de La Plata S.A. c/ Nación, 1961, Fallos: 251:50.
-                </p>
-                <p>
-                  [5] CSJN, “Banco de la Nación Argentina c/ Municipalidad de San Rafael”, Fallos: 234:663.
-                </p>
-                <p>[6] Código Aduanero, Ley 22.415, arts. 762 a 766.</p>
-                <p>
-                  [7] CSJN, “Camaronera Patagónica SA c/ Ministerio de Economía y otros s/ amparo”, Fallos: 337:388 (2014)
-                </p>
-                <p>
-                  [8] CNACAF, Sala I, “Dass Argentina SRL c/ EN-DGA s/ proceso de conocimiento”, expte. 50.127/2019, 18/2/2025
-                </p>
-                <p>
-                  [9]  Cámara Federal de Apelaciones de Mendoza, Sala B, “Colgate-Palmolive Argentina S.A. c/ Dirección General de Aduanas (DGA) s/ acción meramente declarativa de inconstitucionalidad”, Expte. FMZ 29383/2019/CA3, sentencia del 13/08/2025.
-                </p>
-                <p>
-                  [10] 32327/2025 - "SPORT ICON SA c/ EN-ARCA-DTO 901/51 1140/24 s/PROCESO DE CONOCIMIENTO" - CNACAF - Sala II - 26/02/2026 Publicado por elDial.com TASA DE ESTADÍSTICA. Medida cautelar. Su improcedencia. Citar: elDial.com - AAF0B2
-                </p>
-                <p className="break-all">
-                  [11] Pampin, A. V. y Fiandesio, M. A., “Tasa de estadística: la cuestión será tratada por la Corte Suprema”, Abeledo Gottheil Abogados, 30/7/2026, disponible en: https://share.google/dz0CqVr2VJRIWjR7l. A., “Tasa de estadística: la cuestión será tratada por la Corte Suprema”, Abeledo Gottheil Abogados, 30/7/2026, disponible en: https://share.google/dz0CqVr2VJRIWjR7l.
-                </p>
-              </div>
-
-              {/* Pie de Artículo */}
-              <section className="mt-8 pt-6 border-t border-border/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <p className="text-sm text-blue-900">
-                  <strong className="text-blue-950">Fuente:</strong>{' '}
-                  <a
-                    href="https://share.google/cVCpSKBEHZ1yctTIH"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 hover:text-blue-800 transition-colors underline font-medium"
-                  >
-                    Aduana News
-                  </a>
-                </p>
-
-                <p className="text-xs text-blue-800/70 italic">
-                  El presente artículo tiene carácter informativo y no constituye asesoramiento jurídico.
-                </p>
-              </section>
-
             </article>
+
+            {/* Preguntas Frecuentes (GEO / LLMO) */}
+            <div className="mt-12 bg-card border border-border/60 rounded-2xl p-6 sm:p-10 shadow-sm">
+              <h2 className="font-serif text-2xl md:text-3xl font-semibold text-primary mb-6">
+                Preguntas Frecuentes
+              </h2>
+
+              <div className="space-y-4">
+                {faqs.map((faq, idx) => (
+                  <details
+                    key={idx}
+                    className="group bg-background border border-border rounded-xl p-5 transition-all"
+                  >
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base">
+                      <span>{faq.q}</span>
+                      <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
       </main>

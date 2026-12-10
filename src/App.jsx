@@ -129,17 +129,22 @@ function App() {
 
         {/* Página Principal de Derecho Inmobiliario */}
         <Route path="/derecho-inmobiliario" element={<DerechoInmobiliarioPage />} />
-        
+
+        {/* Redirect específico dentro de /articulos antes del comodín */}
+        <Route
+          path="/articulos/casanegra-c-luxury-travel-corp"
+          element={<Navigate to="/defensa-del-consumidor" replace />}
+        />
+
         <Route path="/articulos/:slug" element={<NotFoundPage />} />
 
         {/* Redirects para URLs antiguas */}
         <Route path="/ciudadanias" element={<Navigate to="/ciudadanias-migratorio#ciudadanias-extranjeras" replace />} />
         <Route path="/migratorio" element={<Navigate to="/ciudadanias-migratorio#derecho-migratorio" replace />} />
         <Route path="/sobre-nosotros" element={<Navigate to="/nosotros" replace />} />
-        <Route path="/articulos/casanegra-c-luxury-travel-corp" element={<Navigate to="/defensa-del-consumidor" replace />} />
         <Route path="/areas-practica" element={<Navigate to="/areas" replace />} />
         <Route path="/derecho-inversor" element={<Navigate to="/inversiones" replace />} />
-        
+
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <RouteSeo />

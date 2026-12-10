@@ -2,13 +2,32 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  Building2, Leaf, Handshake, Map, ShoppingBag, Globe2, Landmark, TrendingUp, ArrowRight, Users, Wallet, Briefcase, Scale, Ship, Home 
+import {
+  Building2, Leaf, Handshake, Map, ShoppingBag, Globe2, Landmark, TrendingUp,
+  ArrowRight, Users, Wallet, Briefcase, Scale, Ship, Home, ChevronDown
 } from 'lucide-react';
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import WhatsAppButton from '@/components/WhatsAppButton.jsx';
 import PracticeAreaCard from '@/components/PracticeAreaCard.jsx';
+
+const HERO_BG_IMAGE =
+  'https://res.cloudinary.com/crwsvgt8/image/upload/v1796924806/Ca%C3%B1%C3%B3n_urbano_de_rascacielos_de_cristal.png';
+
+const FAQS = [
+  {
+    q: '¿Qué servicios ofrece el Estudio Jurídico Casanegra & Asociados en Córdoba?',
+    a: 'Brindamos asesoramiento y representación jurídica en Córdoba en áreas como Derecho Administrativo, Ambiental, Urbanístico, Inmobiliario, Societario, Tributario, Concursal, Penal, Aduanero, del Consumo, Lealtad Comercial, Cobranzas, Ciudadanías, Migraciones y Ciudadanía por Inversión.'
+  },
+  {
+    q: '¿En qué consiste el asesoramiento sobre Ciudadanía Argentina por Inversión?',
+    a: 'Orientamos a solicitantes sobre el régimen previsto para la ciudadanía argentina mediante inversión, sus modalidades y criterios de evaluación de identidad, origen de fondos, antecedentes y documentación ante los organismos competentes.'
+  },
+  {
+    q: '¿Cómo coordinar una consulta inicial con el estudio?',
+    a: 'Podés comunicarte a través de la sección de contacto o mediante el botón de WhatsApp del sitio para realizar una primera consulta y orientar tu caso.'
+  }
+];
 
 function HomePage() {
   const areas = [
@@ -154,6 +173,20 @@ function HomePage() {
     },
   ];
 
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
@@ -161,26 +194,37 @@ function HomePage() {
         <meta name="description" content="Abogados en Córdoba: asesoramiento jurídico en derecho administrativo, ambiental, urbanístico, inmobiliario, migratorio, ciudadanía por inversión y derecho del inversor." />
         <link rel="canonical" href="https://estudiocasanegra.com/" />
         
-        <meta property="og:title" content="Abogados en Córdoba | Estudio Jurídico Casanegra & Asociados" />
+        <meta property="og:title" content="Abogados en Córdoba | Estudio Jurídico Casanegra &amp; Asociados" />
         <meta property="og:description" content="Abogados en Córdoba: asesoramiento jurídico en derecho administrativo, ambiental, urbanístico, inmobiliario, migratorio, ciudadanía por inversión y derecho del inversor." />
         <meta property="og:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
         <meta property="og:url" content="https://estudiocasanegra.com/" />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Estudio Jurídico Casanegra & Asociados" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
         <meta property="og:locale" content="es_AR" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Abogados en Córdoba | Estudio Jurídico Casanegra & Asociados" />
+        <meta name="twitter:title" content="Abogados en Córdoba | Estudio Jurídico Casanegra &amp; Asociados" />
         <meta name="twitter:description" content="Abogados en Córdoba: asesoramiento jurídico en derecho administrativo, ambiental, urbanístico, inmobiliario, migratorio, ciudadanía por inversión y derecho del inversor." />
         <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
-        
+
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
       <WhatsAppButton />
 
       <main>
-        <section className="pt-32 md:pt-40 pb-20 bg-muted relative">
+        <section className="pt-32 md:pt-40 pb-20 bg-muted relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            style={{ backgroundImage: `url("${HERO_BG_IMAGE}")` }}
+            className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-65 pointer-events-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 z-[1] bg-gradient-to-b from-background/55 via-muted/45 to-muted/80 pointer-events-none"
+          />
+
           <div className="container-custom relative z-10">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -192,7 +236,7 @@ function HomePage() {
                 Firma Legal Especializada
               </span>
               <h1 className="text-primary font-serif mx-auto max-w-4xl leading-tight">
-                ESTUDIO JURÍDICO<br />CASANEGRA & ASOCIADOS
+                ESTUDIO JURÍDICO<br />CASANEGRA &amp; ASOCIADOS
               </h1>
             </motion.div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 relative z-20">
@@ -256,18 +300,6 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="relative h-[400px] md:h-[500px] overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" 
-              alt="Estudio Jurídico Casanegra & Asociados en Córdoba - Arquitectura moderna y sustentable" 
-              loading="lazy"
-              className="w-full h-full object-cover object-center"
-            />
-            <div className="absolute inset-0 bg-primary/30 mix-blend-multiply" />
-          </div>
-        </section>
-
         <section className="py-24 bg-card relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-[1px] bg-primary/10" />
           <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-muted rounded-full blur-3xl translate-y-1/2 translate-x-1/4 pointer-events-none opacity-50" />
@@ -293,6 +325,32 @@ function HomePage() {
               <Link to="/nosotros" className="inline-flex items-center uppercase tracking-widest text-sm font-medium text-primary hover:text-primary/70 transition-colors">
                 Conozca a nuestro equipo <ArrowRight className="ml-2 w-4 h-4" />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+        <section id="preguntas-frecuentes" className="py-20 bg-muted/40 border-t border-border/50 scroll-mt-24">
+          <div className="container-custom max-w-4xl">
+            <h2 className="font-serif text-3xl text-primary text-center mb-10">
+              Preguntas Frecuentes
+            </h2>
+
+            <div className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-card border border-border/60 rounded-2xl p-6 transition-all"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

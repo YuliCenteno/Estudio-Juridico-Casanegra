@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { ArrowLeft, Download } from 'lucide-react';
+import { ArrowLeft, Download, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Header from '@/components/Header.jsx';
@@ -9,28 +9,61 @@ import WhatsAppButton from '@/components/WhatsAppButton.jsx';
 
 const articleUrl =
   'https://estudiocasanegra.com/articulos/lucro-cesante-expropiaciones';
-const pdfUrl = '#';
+const pdfUrl =
+  'https://drive.google.com/file/d/1EifypGDzq2e2SYsFbYlI_XWW5eDaq7Cd/view?usp=sharing';
 const articleTitle = 'El lucro cesante en las expropiaciones';
 const articleDescription =
   'Análisis de Francisco José Casanegra sobre la incorporación del lucro cesante en las expropiaciones del Estado Nacional, el tope del 30% sobre el daño emergente y la situación en Córdoba bajo la Ley 6394.';
+
+const FAQS = [
+  {
+    q: '¿Qué cambia con la incorporación del lucro cesante en las expropiaciones del Estado Nacional?',
+    a: 'A diferencia del criterio anterior del artículo 10 de la Ley 21.499 que excluía el lucro cesante, la reforma permite reclamar la ganancia neta dejada de percibir a causa de la expropiación, siempre que se acredite con pruebas concretas, exista nexo causal directo y no implique doble cobro.'
+  },
+  {
+    q: '¿Cómo funciona el tope del 30% sobre el daño emergente?',
+    a: 'Se fija como regla general un límite del 30% del daño emergente, debiendo probarse igualmente el perjuicio aun por debajo de ese umbral; si se demuestra con claridad una pérdida mayor, puede percibirse por encima de ese tope.'
+  },
+  {
+    q: '¿Qué ocurre en Córdoba si la expropiación es provincial o nacional?',
+    a: 'Si expropia el Estado Nacional rige el régimen nacional, mientras que si expropia la Provincia de Córdoba para una obra propia continúa aplicándose la Ley 6394, cuyo artículo 12 excluye el lucro cesante.'
+  }
+];
 
 function LucroCesanteExpropiacionesPage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${articleUrl}#article`,
     headline: articleTitle,
     description: articleDescription,
     datePublished: '2026-11-27',
     author: {
       '@type': 'Person',
+      '@id': 'https://estudiocasanegra.com/#francisco-casanegra',
       name: 'Francisco José Casanegra'
     },
     publisher: {
-      '@type': 'Organization',
+      '@type': 'LegalService',
+      '@id': 'https://estudiocasanegra.com/#legalservice',
       name: 'Estudio Jurídico Casanegra & Asociados'
     },
     mainEntityOfPage: articleUrl,
-    ...(pdfUrl !== '#' ? { citation: pdfUrl } : {})
+    citation: pdfUrl
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${articleUrl}#faq`,
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
   };
 
   return (
@@ -49,7 +82,7 @@ function LucroCesanteExpropiacionesPage() {
         <meta property="og:type" content="article" />
         <meta
           property="og:site_name"
-          content="Estudio Jurídico Casanegra & Asociados"
+          content="Estudio Jurídico Casanegra &amp; Asociados"
         />
         <meta property="article:published_time" content="2026-11-27" />
         <meta name="twitter:card" content="summary_large_image" />
@@ -61,6 +94,9 @@ function LucroCesanteExpropiacionesPage() {
         />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
         </script>
       </Helmet>
 
@@ -174,7 +210,7 @@ function LucroCesanteExpropiacionesPage() {
                 Consultá o descargá el recorte de “El lucro cesante en las expropiaciones”.
               </p>
               <a
-                href="https://drive.google.com/file/d/1EifypGDzq2e2SYsFbYlI_XWW5eDaq7Cd/view?usp=sharing"
+                href={pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-primary-foreground hover:opacity-90 transition-opacity"
@@ -182,6 +218,30 @@ function LucroCesanteExpropiacionesPage() {
                 <Download className="w-4 h-4" />
                 Abrir publicación en PDF
               </a>
+            </div>
+
+            {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+            <div id="preguntas-frecuentes" className="mt-12 pt-8 border-t border-border/50 scroll-mt-24">
+              <h2 className="text-2xl font-serif text-primary mb-6">
+                Preguntas Frecuentes
+              </h2>
+
+              <div className="space-y-4">
+                {FAQS.map((faq, idx) => (
+                  <details
+                    key={idx}
+                    className="group bg-muted/40 border border-border/60 rounded-2xl p-5 transition-all"
+                  >
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base">
+                      <span>{faq.q}</span>
+                      <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </article>

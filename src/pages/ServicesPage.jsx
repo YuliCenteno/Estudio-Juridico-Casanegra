@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
@@ -12,7 +12,8 @@ import {
   Gavel,
   Building2,
   ArrowRight,
-  CheckCircle2
+  CheckCircle2,
+  ChevronDown
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -20,6 +21,8 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import ServiceCard from '@/components/ServiceCard';
 
 function ServicesPage() {
+  const [openFaqIndex, setOpenFaqIndex] = useState(0);
+
   const services = [
     {
       icon: MessageSquare,
@@ -70,23 +73,107 @@ function ServicesPage() {
     'Gestiones y trámites ante organismos públicos, registros y reparticiones administrativas locales.'
   ];
 
+  const faqs = [
+    {
+      question: '¿Qué abarca el servicio de corresponsalía jurídica en Córdoba para otros estudios?',
+      answer: 'Incluye diligenciamiento de cédulas, oficios, mandamientos y exhortos en fueros provinciales y federales de Córdoba, asistencia a audiencias y mediaciones, presentación de escritos, seguimiento de expedientes y trámites ante organismos públicos locales.'
+    },
+    {
+      question: '¿Trabajan como corresponsales para abogados o estudios de otras provincias?',
+      answer: 'Sí. El estudio actúa como corresponsal en la provincia de Córdoba para colegas y firmas jurídicas de otras jurisdicciones que necesiten procuración, gestiones locales o seguimiento de causas y expedientes.'
+    },
+    {
+      question: '¿Cuándo conviene solicitar un dictamen o una consulta jurídica preventiva?',
+      answer: 'Conviene solicitar una consulta o dictamen antes de firmar contratos, iniciar inversiones, realizar operaciones inmobiliarias o responder intimaciones administrativas, para evaluar contingencias y definir una estrategia a tiempo.'
+    },
+    {
+      question: '¿Gestionan reclamos y recursos administrativos ante organismos estatales?',
+      answer: 'Sí. Asesoramos y patrocinamos en reclamos y recursos administrativos —como reconsideración, jerárquicos y de alzada— ante la Administración Pública, así como en acciones y recursos judiciales posteriores cuando corresponde.'
+    }
+  ];
+
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://estudiocasanegra.com/services#service',
+    name: 'Servicios Jurídicos y Corresponsalía en Córdoba',
+    serviceType: [
+      'Corresponsalía jurídica en Córdoba',
+      'Asesoramiento jurídico preventivo',
+      'Dictámenes y mediaciones',
+      'Recursos administrativos y acciones judiciales'
+    ],
+    description:
+      'Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales.',
+    url: 'https://estudiocasanegra.com/services',
+    provider: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Provincia de Córdoba, Argentina'
+    },
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: 'https://estudiocasanegra.com/services',
+      availableLanguage: 'es-AR'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/services#faq',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
         <title>Servicios Jurídicos y Corresponsalía en Córdoba | Estudio Jurídico Casanegra</title>
-        <meta name="description" content="Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales." />
+        <meta
+          name="description"
+          content="Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales."
+        />
         <link rel="canonical" href="https://estudiocasanegra.com/services" />
-        <meta property="og:title" content="Servicios Jurídicos y Corresponsalía en Córdoba | Estudio Jurídico Casanegra" />
-        <meta property="og:description" content="Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales." />
-        <meta property="og:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
+        <meta
+          property="og:title"
+          content="Servicios Jurídicos y Corresponsalía en Córdoba | Estudio Jurídico Casanegra"
+        />
+        <meta
+          property="og:description"
+          content="Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales."
+        />
+        <meta
+          property="og:image"
+          content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif"
+        />
         <meta property="og:url" content="https://estudiocasanegra.com/services" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="Estudio Jurídico Casanegra & Asociados" />
         <meta property="og:locale" content="es_AR" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Servicios Jurídicos y Corresponsalía en Córdoba | Estudio Jurídico Casanegra" />
-        <meta name="twitter:description" content="Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales." />
-        <meta name="twitter:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
+        <meta
+          name="twitter:title"
+          content="Servicios Jurídicos y Corresponsalía en Córdoba | Estudio Jurídico Casanegra"
+        />
+        <meta
+          name="twitter:description"
+          content="Asesoramiento jurídico preventivo, representación y servicio de corresponsalía en Córdoba para estudios jurídicos: consultas, dictámenes, mediaciones, reclamos, recursos y acciones judiciales."
+        />
+        <meta
+          name="twitter:image"
+          content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif"
+        />
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -171,6 +258,51 @@ function ServicesPage() {
               </div>
             </div>
           </motion.div>
+
+          {/* Preguntas frecuentes sobre servicios y corresponsalía */}
+          <div id="preguntas-frecuentes" className="scroll-mt-32 mt-20 max-w-4xl mx-auto">
+            <div className="text-center mb-10">
+              <span className="inline-block py-1 px-4 rounded-full bg-secondary/15 text-primary font-medium text-xs tracking-widest uppercase mb-3 border border-border/60">
+                Consultas habituales
+              </span>
+              <h2 className="text-3xl md:text-4xl font-serif text-primary">
+                Preguntas Frecuentes
+              </h2>
+            </div>
+
+            <div className="space-y-4">
+              {faqs.map((faq, index) => {
+                const isOpen = openFaqIndex === index;
+                return (
+                  <div
+                    key={faq.question}
+                    className="rounded-2xl bg-card border border-border/60 overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : index)}
+                      aria-expanded={isOpen}
+                      className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-muted/30 transition-colors"
+                    >
+                      <span className="font-serif text-lg text-foreground">
+                        {faq.question}
+                      </span>
+                      <ChevronDown
+                        className={`w-5 h-5 text-primary shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-6 pb-5 text-muted-foreground font-light leading-relaxed">
+                        {faq.answer}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 

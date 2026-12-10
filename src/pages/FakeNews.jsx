@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Header from '@/components/Header.jsx';
@@ -18,24 +18,56 @@ const articleDescription =
 const articleImage =
   'https://actualidadjuridicaonline.com/wp-content/uploads/2021/07/11-12-663x378.png';
 
+const FAQS = [
+  {
+    q: '¿Cómo se analiza la responsabilidad frente a noticias falsas en internet?',
+    a: 'El análisis distingue la conducta de quien crea o difunde el contenido lesivo frente al rol de las plataformas, buscadores o redes sociales que lo indexan o alojan, evaluando factores como dolo o culpa, notificación fehaciente y circunstancias de cada caso.'
+  },
+  {
+    q: '¿Qué derechos pueden verse afectados por la difusión de información falsa?',
+    a: 'La circulación de contenidos falsos o descontextualizados puede impactar sobre la identidad digital, el honor, la imagen y la reputación tanto de personas humanas como de empresas, marcas o instituciones.'
+  },
+  {
+    q: '¿Qué recomendaciones plantea la síntesis frente a la desinformación?',
+    a: 'Se destaca la importancia de contrastar con fuentes oficiales y verificadoras de datos, documentar el contenido perjudicial y evaluar las vías legales disponibles según el contexto y la normativa vigente.'
+  }
+];
+
 function FakeNews() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${articleUrl}#article`,
     headline: articleTitle,
     description: articleDescription,
     image: articleImage,
     datePublished: '2021-07-21',
     author: {
       '@type': 'Person',
+      '@id': 'https://estudiocasanegra.com/#francisco-casanegra',
       name: 'Francisco Casanegra'
     },
     publisher: {
-      '@type': 'Organization',
+      '@type': 'LegalService',
+      '@id': 'https://estudiocasanegra.com/#legalservice',
       name: 'Estudio Jurídico Casanegra & Asociados'
     },
     mainEntityOfPage: articleUrl,
     citation: sourceUrl
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${articleUrl}#faq`,
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
   };
 
   return (
@@ -61,6 +93,9 @@ function FakeNews() {
         <meta name="twitter:image" content={articleImage} />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
         </script>
       </Helmet>
 
@@ -233,6 +268,30 @@ function FakeNews() {
                 Leer el artículo completo en Actualidad Jurídica Online
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
+            </div>
+
+            {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+            <div id="preguntas-frecuentes" className="mt-12 pt-8 border-t border-border/50 scroll-mt-24">
+              <h2 className="text-2xl font-serif text-primary mb-6">
+                Preguntas Frecuentes
+              </h2>
+
+              <div className="space-y-4">
+                {FAQS.map((faq, idx) => (
+                  <details
+                    key={idx}
+                    className="group bg-muted/40 border border-border/60 rounded-2xl p-5 transition-all"
+                  >
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base">
+                      <span>{faq.q}</span>
+                      <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </article>

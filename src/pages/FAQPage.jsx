@@ -63,11 +63,55 @@ function FAQPage() {
     }
   ];
 
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://estudiocasanegra.com/preguntas-frecuentes#webpage',
+    name: 'Preguntas Frecuentes | Casanegra & Asociados',
+    description:
+      'Respuestas a consultas frecuentes sobre derecho administrativo, ambiental, construcción, minero y urbanístico.',
+    url: 'https://estudiocasanegra.com/preguntas-frecuentes',
+    about: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/preguntas-frecuentes#faq',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
-        <title>Preguntas Frecuentes | Casanegra & Asociados</title>
+        <title>Preguntas Frecuentes | Casanegra &amp; Asociados</title>
         <meta name="description" content="Respuestas a consultas frecuentes sobre derecho administrativo, ambiental, construcción, minero y urbanístico." />
+        <link rel="canonical" href="https://estudiocasanegra.com/preguntas-frecuentes" />
+
+        <meta property="og:title" content="Preguntas Frecuentes | Casanegra &amp; Asociados" />
+        <meta property="og:description" content="Respuestas a consultas frecuentes sobre derecho administrativo, ambiental, construcción, minero y urbanístico." />
+        <meta property="og:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+        <meta property="og:url" content="https://estudiocasanegra.com/preguntas-frecuentes" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:locale" content="es_AR" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Preguntas Frecuentes | Casanegra &amp; Asociados" />
+        <meta name="twitter:description" content="Respuestas a consultas frecuentes sobre derecho administrativo, ambiental, construcción, minero y urbanístico." />
+        <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+
+        <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />

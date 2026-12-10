@@ -45,6 +45,12 @@ export const seoPages = {
       'Asesoramiento jurídico para inversiones, fideicomisos, protección patrimonial y proyectos de inversión desde Córdoba, Argentina.',
     breadcrumb: 'Inversiones',
   },
+  '/derecho-inmobiliario': {
+    title: 'Derecho inmobiliario y urbanístico en Córdoba | Casanegra & Asociados',
+    description:
+      'Asesoramiento jurídico en operaciones inmobiliarias, fideicomisos, desarrollos urbanísticos y expropiaciones en Córdoba, Argentina.',
+    breadcrumb: 'Derecho inmobiliario',
+  },
   '/contacto': {
     title: 'Contacto | Estudio Jurídico Casanegra en Córdoba',
     description:
@@ -98,11 +104,18 @@ export const seoPages = {
     type: 'article',
     image: 'https://actualidadjuridicaonline.com/wp-content/uploads/2021/07/11-12-663x378.png',
   },
-  '/articulos/amparo-cobertura-fecundacion-in-vitro': {
+  '/articulos/amparo-cobertura-fecundacion-in vitro': {
     title: 'Amparo por cobertura de fecundación in vitro | Casanegra',
     description:
       'Nota sobre un amparo presentado en Córdoba para solicitar la cobertura de un tratamiento de fecundación in vitro, publicada por LA NACIÓN.',
     breadcrumb: 'Amparo por fecundación in vitro',
+    type: 'article',
+  },
+  '/articulos/lucro-cesante-expropiaciones': {
+    title: 'El lucro cesante en las expropiaciones | Francisco José Casanegra',
+    description:
+      'Análisis de Francisco José Casanegra sobre la incorporación del lucro cesante en las expropiaciones del Estado Nacional, el tope del 30% y el régimen de la Ley 6394 en Córdoba.',
+    breadcrumb: 'Lucro cesante en expropiaciones',
     type: 'article',
   },
   '/articulos/bamboo-defi': {

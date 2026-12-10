@@ -10,7 +10,8 @@ import {
   FileSearch,
   Landmark,
   Scale,
-  ExternalLink
+  ExternalLink,
+  ChevronDown
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -51,10 +52,30 @@ const EVALUATION_CRITERIA = [
   }
 ];
 
+const FAQS = [
+  {
+    q: '¿Cuáles son las modalidades de inversión previstas para la ciudadanía argentina por inversión?',
+    a: 'El programa contempla dos vías principales: un aporte no reembolsable al Tesoro Nacional desde u$s350.000 o la adquisición de un título público de u$s800.000, además de aportes adicionales según los familiares incluidos, sujetos a la normativa y reglamentación vigentes al momento de iniciar el trámite.'
+  },
+  {
+    q: '¿Realizar la inversión garantiza la aprobación automática de la ciudadanía?',
+    a: 'No. El pago de la inversión no implica aprobación automática: cada solicitud pasa por una evaluación integral que analiza identidad, origen y legalidad de los fondos, situación patrimonial, riesgo jurisdiccional, antecedentes y trayectoria migratoria.'
+  },
+  {
+    q: '¿Qué organismos intervienen en la evaluación y decisión de la solicitud?',
+    a: 'La evaluación está encabezada por la Agencia de Programas de Ciudadanía por Inversión —con intervención de organismos como Seguridad, UIF, Registro Nacional de Reincidencia, RENAPER y SIDE— y eleva una recomendación a la Dirección Nacional de Migraciones, que adopta la decisión final.'
+  },
+  {
+    q: '¿Qué aportes adicionales corresponden por incluir familiares?',
+    a: 'Se contemplan aportes adicionales por cónyuge (u$s100.000), hijos de 18 a 25 años solteros y sin hijos (u$s100.000) e hijos menores de 18 años (u$s25.000), acreditando el vínculo familiar y cumpliendo los requisitos vigentes.'
+  }
+];
+
 function CiudadaniaInversionPage() {
-  const structuredData = {
+  const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
+    '@id': 'https://estudiocasanegra.com/ciudadania-argentina-por-inversion#service',
     name: 'Asesoramiento jurídico sobre ciudadanía argentina por inversión',
     serviceType: 'Asesoramiento jurídico sobre ciudadanía argentina por inversión',
     provider: {
@@ -69,7 +90,21 @@ function CiudadaniaInversionPage() {
         '@type': 'Country',
         name: 'Argentina'
       }
-    },
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/ciudadania-argentina-por-inversion#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
   };
 
   return (
@@ -129,7 +164,8 @@ function CiudadaniaInversionPage() {
           name="twitter:description"
           content="Ciudadanía argentina por inversión: requisitos, aportes desde USD 350.000, evaluación y trámite según el Decreto 524/2025. Asesoramiento jurídico en Córdoba."
         />
-        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -527,6 +563,32 @@ function CiudadaniaInversionPage() {
                   presentar cada solicitud.
                 </p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+        <section id="preguntas-frecuentes" className="scroll-mt-32 py-14 md:py-20 bg-card border-t border-border/50">
+          <div className="container-custom max-w-4xl">
+            <h2 className="text-primary font-serif text-2xl md:text-3xl text-center mb-10">
+              Preguntas Frecuentes
+            </h2>
+
+            <div className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-muted border border-border/50 rounded-2xl p-6 transition-all"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

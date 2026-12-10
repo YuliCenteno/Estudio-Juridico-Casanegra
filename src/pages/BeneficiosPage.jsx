@@ -1,11 +1,26 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { UserCheck, Clock, Shield, Award, TrendingUp } from 'lucide-react';
+import { UserCheck, Clock, Shield, Award, TrendingUp, ChevronDown } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import BenefitCard from '@/components/BenefitCard';
+
+const FAQS = [
+  {
+    q: '¿Cómo es la modalidad de atención y seguimiento de los casos en el estudio?',
+    a: 'Brindamos atención personalizada adaptada a cada asunto, manteniendo comunicación y seguimiento constante en las distintas etapas del trámite o proceso judicial/administrativo para que el cliente conozca el estado de su caso.'
+  },
+  {
+    q: '¿Cómo se resguarda la confidencialidad de la información compartida?',
+    a: 'Toda la información, documentación y antecedentes aportados por clientes o consultantes se tratan bajo estrictos criterios de reserva y confidencialidad profesional.'
+  },
+  {
+    q: '¿Cómo puedo consultar si mi caso encuadra en los servicios del estudio?',
+    a: 'Podés enviar un mensaje desde la sección de contacto o por WhatsApp indicando el tema, los plazos involucrados y la documentación disponible para evaluar cómo podemos asistirte.'
+  }
+];
 
 function BeneficiosPage() {
   const benefits = [
@@ -36,11 +51,55 @@ function BeneficiosPage() {
     }
   ];
 
+  const pageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': 'https://estudiocasanegra.com/beneficios#webpage',
+    name: 'Beneficios | Estudio Jurídico Casanegra & Asociados',
+    description:
+      'Descubra los beneficios de trabajar con Estudio Jurídico Casanegra & Asociados: atención personalizada, respuesta rápida, confidencialidad absoluta y seguimiento constante.',
+    url: 'https://estudiocasanegra.com/beneficios',
+    about: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/beneficios#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
-        <title>Beneficios - Casa Negra y Asociados</title>
-        <meta name="description" content="Descubra los beneficios de trabajar con Casa Negra y Asociados: atención personalizada, respuesta rápida, confidencialidad absoluta y seguimiento constante." />
+        <title>Beneficios | Estudio Jurídico Casanegra &amp; Asociados</title>
+        <meta name="description" content="Descubra los beneficios de trabajar con Estudio Jurídico Casanegra & Asociados: atención personalizada, respuesta rápida, confidencialidad absoluta y seguimiento constante." />
+        <link rel="canonical" href="https://estudiocasanegra.com/beneficios" />
+
+        <meta property="og:title" content="Beneficios | Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:description" content="Descubra los beneficios de trabajar con Estudio Jurídico Casanegra & Asociados: atención personalizada, respuesta rápida, confidencialidad absoluta y seguimiento constante." />
+        <meta property="og:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+        <meta property="og:url" content="https://estudiocasanegra.com/beneficios" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:locale" content="es_AR" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Beneficios | Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta name="twitter:description" content="Descubra los beneficios de trabajar con Estudio Jurídico Casanegra & Asociados: atención personalizada, respuesta rápida, confidencialidad absoluta y seguimiento constante." />
+        <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+
+        <script type="application/ld+json">{JSON.stringify(pageSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -90,7 +149,7 @@ function BeneficiosPage() {
               <h2 className="mb-6 text-foreground">Compromiso con la excelencia</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed">
                 <p>
-                  En Casa Negra y Asociados, no solo brindamos servicios legales, sino que construimos relaciones de confianza con nuestros clientes. Cada caso es tratado con la máxima dedicación y profesionalismo.
+                  En Estudio Jurídico Casanegra &amp; Asociados, no solo brindamos servicios legales, sino que construimos relaciones de confianza con nuestros clientes. Cada caso es tratado con la máxima dedicación y profesionalismo.
                 </p>
                 <p>
                   Nuestro objetivo es superar sus expectativas, ofreciendo no solo soluciones legales efectivas, sino también tranquilidad y seguridad durante todo el proceso.
@@ -116,6 +175,32 @@ function BeneficiosPage() {
                 />
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+      <section id="preguntas-frecuentes" className="section-spacing bg-background border-t border-border/50 scroll-mt-24">
+        <div className="container-custom max-w-4xl">
+          <h2 className="text-3xl font-serif text-primary text-center mb-10">
+            Preguntas Frecuentes
+          </h2>
+
+          <div className="space-y-4">
+            {FAQS.map((faq, idx) => (
+              <details
+                key={idx}
+                className="group bg-card border border-border rounded-2xl p-6 transition-all"
+              >
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                  <span>{faq.q}</span>
+                  <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Header from '@/components/Header.jsx';
@@ -16,20 +16,60 @@ const articleTitle =
 const articleDescription =
   'Nota sobre un amparo presentado en Córdoba para solicitar la cobertura de un tratamiento de fecundación in vitro ante un cuadro de endometriosis severa. Publicada por LA NACIÓN el 18 de mayo de 2009.';
 
+const FAQS = [
+  {
+    q: '¿Qué planteaba el amparo reseñado en esta nota periodística?',
+    a: 'La presentación promovida en Córdoba solicitaba que la obra social cubriera un tratamiento de fecundación in vitro frente a un cuadro de endometriosis severa, invocando los derechos a la salud y a la procreación y la indicación médica del caso.'
+  },
+  {
+    q: '¿Qué argumento opuso la obra social según la crónica de LA NACIÓN?',
+    a: 'La prestadora sostuvo que el tratamiento no figuraba en el Programa Médico Obligatorio —que sí contemplaba opciones quirúrgicas o farmacológicas— y cuestionó el respaldo científico sobre el efecto del embarazo en la evolución de la endometriosis.'
+  },
+  {
+    q: '¿Cuándo y dónde se publicó originalmente este artículo?',
+    a: 'La nota fue publicada por el diario LA NACIÓN el 18 de mayo de 2009 (con actualización consignada el 8 de junio de 2020) y se reproduce en el sitio con fines informativos y de archivo.'
+  }
+];
+
 function AmparoFecundacionInVitroPage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
+    '@id': `${articleUrl}#article`,
     headline: articleTitle,
     description: articleDescription,
     datePublished: '2009-05-18T19:12:00-03:00',
     dateModified: '2020-06-08',
     citation: originalArticleUrl,
+    author: {
+      '@type': 'Person',
+      '@id': 'https://estudiocasanegra.com/#francisco-casanegra',
+      name: 'Francisco Casanegra'
+    },
     publisher: {
+      '@type': 'LegalService',
+      '@id': 'https://estudiocasanegra.com/#legalservice',
+      name: 'Estudio Jurídico Casanegra & Asociados'
+    },
+    sourceOrganization: {
       '@type': 'Organization',
       name: 'LA NACIÓN'
     },
     mainEntityOfPage: articleUrl
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${articleUrl}#faq`,
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
   };
 
   return (
@@ -58,6 +98,9 @@ function AmparoFecundacionInVitroPage() {
         <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
+        </script>
+        <script type="application/ld+json">
+          {JSON.stringify(faqSchema)}
         </script>
       </Helmet>
 
@@ -218,6 +261,30 @@ function AmparoFecundacionInVitroPage() {
                   Ver publicación en LA NACIÓN
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
+              </div>
+            </div>
+
+            {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+            <div id="preguntas-frecuentes" className="mt-12 pt-8 border-t border-border/50 scroll-mt-24">
+              <h2 className="text-2xl font-serif text-primary mb-6">
+                Preguntas Frecuentes
+              </h2>
+
+              <div className="space-y-4">
+                {FAQS.map((faq, idx) => (
+                  <details
+                    key={idx}
+                    className="group bg-muted/40 border border-border/60 rounded-2xl p-5 transition-all"
+                  >
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base">
+                      <span>{faq.q}</span>
+                      <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-3 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
               </div>
             </div>
           </div>

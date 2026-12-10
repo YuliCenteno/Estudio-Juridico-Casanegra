@@ -1,13 +1,27 @@
-
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Header from '@/components/Header.jsx';
 import Footer from '@/components/Footer.jsx';
 import WhatsAppButton from '@/components/WhatsAppButton.jsx';
+
+const FAQS = [
+  {
+    q: '¿Qué laudo arbitral se analiza en este comentario doctrinal?',
+    a: 'El comentario aborda el laudo arbitral abreviado N° 1/2021, dictado el 10 de noviembre de 2021 por el Tribunal de Arbitraje de la Blockchain Arbitration Society, vinculado a Bamboo DeFi (liquidity mining).'
+  },
+  {
+    q: '¿Cuál era el objeto principal del reclamo planteado en el caso?',
+    a: 'El actor reclamaba la entrega de 39,1871 tokens de gobernanza (Bamboos) correspondientes a recompensas por aportar liquidez al protocolo y solicitaba corregir un error del protocolo que provocaba la pérdida de recompensas acumuladas al sumar liquidez.'
+  },
+  {
+    q: '¿Dónde se publicó originalmente el artículo completo de Francisco Casanegra?',
+    a: 'El artículo se publicó originalmente en Actualidad Jurídica el 13 de febrero de 2022, y en esta página se reproduce el fragmento compartido del comentario doctrinal.'
+  }
+];
 
 function BambooDefiPage() {
   const articleUrl =
@@ -21,18 +35,36 @@ function BambooDefiPage() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${articleUrl}#article`,
     headline: 'Comentario al laudo arbitral «BAMBOO DEFI»',
+    description: articleDescription,
     author: {
       '@type': 'Person',
+      '@id': 'https://estudiocasanegra.com/#francisco-casanegra',
       name: 'Francisco Casanegra'
     },
     datePublished: '2022-02-13',
     image: articleImage,
     mainEntityOfPage: articleUrl,
     publisher: {
-      '@type': 'Organization',
+      '@type': 'LegalService',
+      '@id': 'https://estudiocasanegra.com/#legalservice',
       name: 'Estudio Jurídico Casanegra & Asociados'
     }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': `${articleUrl}#faq`,
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
   };
 
   return (
@@ -64,6 +96,7 @@ function BambooDefiPage() {
         <meta name="twitter:description" content={articleDescription} />
         <meta name="twitter:image" content={articleImage} />
         <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -143,12 +176,12 @@ function BambooDefiPage() {
           <div className="container-custom max-w-4xl">
             <div className="prose prose-lg max-w-none">
               <h2 className="font-serif text-primary text-3xl mb-8">
-                1. Introducción
+1. Introducción
               </h2>
 
               <div className="space-y-6 text-white/90 leading-relaxed text-base md:text-lg">
                 <p>
-                  1. Con fecha 10 de noviembre de 2021 el Tribunal de Arbitraje
+1. Con fecha 10 de noviembre de 2021 el Tribunal de Arbitraje
                   de la Blockchain Arbitration Society intervino por primera
                   vez dictando un laudo arbitral, que se tramitó de forma
                   abreviada y lleva el número 1/2021.
@@ -190,7 +223,7 @@ function BambooDefiPage() {
                 </p>
 
                 <p>
-                  2. El conflicto planteado gira en torno a las rewards o
+2. El conflicto planteado gira en torno a las rewards o
                   recompensas que debe pagar Bamboo DeFi a quienes dejan
                   depositadas y bloqueadas sus criptomonedas para aportar
                   liquidez a este sistema descentralizado.
@@ -205,7 +238,7 @@ function BambooDefiPage() {
               </div>
 
               <h2 className="font-serif text-primary text-3xl mt-14 mb-8">
-                2. El conflicto
+2. El conflicto
               </h2>
 
               <h3 className="font-serif text-primary text-2xl mt-8 mb-6">
@@ -270,6 +303,30 @@ function BambooDefiPage() {
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </p>
+              </div>
+
+              {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+              <div id="preguntas-frecuentes" className="mt-12 pt-8 border-t border-border/50 scroll-mt-24 not-prose">
+                <h2 className="text-2xl font-serif text-primary mb-6">
+                  Preguntas Frecuentes
+                </h2>
+
+                <div className="space-y-4">
+                  {FAQS.map((faq, idx) => (
+                    <details
+                      key={idx}
+                      className="group bg-muted/40 border border-border/60 rounded-2xl p-5 transition-all"
+                    >
+                      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base">
+                        <span>{faq.q}</span>
+                        <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                      </summary>
+                      <p className="mt-3 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                        {faq.a}
+                      </p>
+                    </details>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

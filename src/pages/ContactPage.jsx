@@ -1,12 +1,55 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, ChevronDown } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ContactForm from '@/components/ContactForm';
+
+const FAQS = [
+  {
+    q: '¿Cómo puedo coordinar una consulta con el estudio en Córdoba?',
+    a: 'Podés enviar tu mensaje a través del formulario de esta página, escribir a secretaria@estudiocasanegra.com, llamar al +54 351 201 6540 o comunicarte mediante el botón de WhatsApp.'
+  },
+  {
+    q: '¿Dónde se encuentra el Estudio Jurídico Casanegra & Asociados?',
+    a: 'El estudio tiene su sede en José Gigena 2058, Córdoba, Argentina, y brinda asesoramiento y representación en sus áreas de práctica.'
+  },
+  {
+    q: '¿Qué información conviene adelantar en el primer contacto?',
+    a: 'Conviene indicar brevemente el área vinculada al caso (derecho administrativo, ambiental, urbanístico, inmobiliario, migratorio, ciudadanías, ciudadanía por inversión, inversiones o defensa del consumidor), si existen plazos o actuaciones en curso y la documentación disponible.'
+  }
+];
+
 function ContactPage() {
+  const contactSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': 'https://estudiocasanegra.com/contacto#contactpage',
+    name: 'Contacto | Estudio Jurídico Casanegra',
+    description:
+      'Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 201 6540. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio.',
+    url: 'https://estudiocasanegra.com/contacto',
+    about: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/contacto#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return <>
       <Helmet>
         <title>Contacto | Estudio Jurídico Casanegra</title>
@@ -25,6 +68,9 @@ function ContactPage() {
         <meta name="twitter:title" content="Contacto | Estudio Jurídico Casanegra" />
         <meta name="twitter:description" content="Contacta al Estudio Jurídico Casanegra & Asociados en Córdoba. Teléfono: +54 351 201 6540. Asesoramiento jurídico especializado en derecho administrativo, ambiental y migratorio." />
         <meta name="twitter:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
+
+        <script type="application/ld+json">{JSON.stringify(contactSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -117,6 +163,30 @@ function ContactPage() {
                 </div>
               </motion.div>
 
+            </div>
+
+            {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+            <div id="preguntas-frecuentes" className="mt-16 pt-12 border-t border-border/60 max-w-4xl mx-auto scroll-mt-24">
+              <h2 className="text-3xl font-serif text-primary text-center mb-8">
+                Preguntas Frecuentes
+              </h2>
+
+              <div className="space-y-4">
+                {FAQS.map((faq, idx) => (
+                  <details
+                    key={idx}
+                    className="group bg-card border border-border rounded-2xl p-6 transition-all"
+                  >
+                    <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                      <span>{faq.q}</span>
+                      <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    </summary>
+                    <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
             </div>
           </div>
         </section>

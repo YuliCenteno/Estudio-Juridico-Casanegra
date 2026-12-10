@@ -103,16 +103,20 @@ function DerechoInmobiliarioPage() {
 
   const faqs = [
     {
-      q: '¿Qué abarca el asesoramiento en régimen jurídico de los inmuebles?',
-      a: 'Comprende operaciones de compraventa, fideicomisos, consorcios, acciones reales y posesorias, usucapión, restricciones ambientales y administrativas, y expropiaciones.'
+      q: '¿Qué abarca el asesoramiento en régimen jurídico de los inmuebles en Córdoba?',
+      a: 'Comprende operaciones de compraventa, fideicomisos inmobiliarios, consorcios, acciones reales y posesorias, usucapión, restricciones ambientales y administrativas, y defensa en procedimientos de expropiación en la provincia de Córdoba.'
     },
     {
-      q: '¿Qué servicios ofrecen para urbanizaciones y barrios cerrados?',
-      a: 'Brindamos asesoramiento en consorcios, sociedades anónimas, fideicomisos, organización e impugnación de asambleas, gestión de cobranzas y asuntos laborales.'
+      q: '¿Cómo se abordan las expropiaciones y el reclamo de indemnización o lucro cesante?',
+      a: 'Analizamos el acto o ley de utilidad pública, el marco normativo provincial aplicable en Córdoba y la valuación del inmueble y los daños asociados —incluido el análisis de rubros como el lucro cesante cuando corresponde según la prueba y la normativa— tanto en instancia administrativa como judicial.'
+    },
+    {
+      q: '¿Qué servicios ofrecen para urbanizaciones, loteos y barrios cerrados?',
+      a: 'Brindamos asesoramiento integral en consorcios y conjuntos inmobiliarios, estructuras societarias o fideicomisos, organización e impugnación de asambleas, cobranza de expensas o créditos y prevención de contingencias laborales.'
     },
     {
       q: '¿Cómo iniciar una consulta por un caso inmobiliario o de barrio cerrado en Córdoba?',
-      a: 'Podés comunicarte a través de la sección de contacto o por WhatsApp para coordinar una evaluación inicial con el equipo del estudio.'
+      a: 'Podés comunicarte a través de la sección de contacto o por WhatsApp para coordinar una evaluación inicial con el equipo del estudio en Córdoba.'
     }
   ];
 
@@ -120,23 +124,29 @@ function DerechoInmobiliarioPage() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'LegalService',
-        name: 'Derecho Inmobiliario - Estudio Jurídico Casanegra & Asociados',
+        '@type': 'Service',
+        '@id': 'https://estudiocasanegra.com/derecho-inmobiliario#service',
+        name: 'Derecho Inmobiliario y Urbanístico en Córdoba',
+        serviceType: [
+          'Régimen jurídico de los inmuebles',
+          'Urbanizaciones y barrios cerrados',
+          'Expropiaciones y restricciones administrativas',
+          'Fideicomisos y consorcios'
+        ],
         description:
-          'Asesoramiento jurídico en Derecho Inmobiliario en Córdoba: régimen jurídico de los inmuebles y urbanizaciones y barrios cerrados.',
+          'Asesoramiento jurídico en Derecho Inmobiliario en Córdoba: régimen jurídico de los inmuebles (compraventa, fideicomisos, consorcios, acciones reales y posesorias, usucapión, restricciones ambientales y administrativas, expropiaciones) y urbanizaciones y barrios cerrados.',
         url: 'https://estudiocasanegra.com/derecho-inmobiliario',
-        areaServed: {
-          '@type': 'City',
-          name: 'Córdoba'
-        },
         provider: {
-          '@type': 'LegalService',
-          name: 'Estudio Jurídico Casanegra & Asociados',
-          url: 'https://estudiocasanegra.com'
+          '@id': 'https://estudiocasanegra.com/#legalservice'
+        },
+        areaServed: {
+          '@type': 'AdministrativeArea',
+          name: 'Provincia de Córdoba, Argentina'
         }
       },
       {
         '@type': 'FAQPage',
+        '@id': 'https://estudiocasanegra.com/derecho-inmobiliario#faq',
         mainEntity: faqs.map((item) => ({
           '@type': 'Question',
           name: item.q,
@@ -152,14 +162,14 @@ function DerechoInmobiliarioPage() {
   return (
     <>
       <Helmet>
-        <title>Derecho Inmobiliario en Córdoba | Estudio Jurídico Casanegra & Asociados</title>
+        <title>Derecho Inmobiliario en Córdoba | Estudio Jurídico Casanegra &amp; Asociados</title>
         <meta
           name="description"
           content="Derecho Inmobiliario en Córdoba: régimen jurídico de los inmuebles (compraventa, fideicomisos, consorcios, acciones reales y posesorias, usucapión, restricciones ambientales y administrativas, expropiaciones) y urbanizaciones y barrios cerrados."
         />
         <link rel="canonical" href="https://estudiocasanegra.com/derecho-inmobiliario" />
 
-        <meta property="og:title" content="Derecho Inmobiliario en Córdoba | Estudio Jurídico Casanegra & Asociados" />
+        <meta property="og:title" content="Derecho Inmobiliario en Córdoba | Estudio Jurídico Casanegra &amp; Asociados" />
         <meta
           property="og:description"
           content="Asesoramiento integral en régimen jurídico de los inmuebles y en urbanizaciones y barrios cerrados en Córdoba."
@@ -167,11 +177,11 @@ function DerechoInmobiliarioPage() {
         <meta property="og:image" content={HERO_IMAGE_URL} />
         <meta property="og:url" content="https://estudiocasanegra.com/derecho-inmobiliario" />
         <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Estudio Jurídico Casanegra & Asociados" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
         <meta property="og:locale" content="es_AR" />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Derecho Inmobiliario en Córdoba | Estudio Jurídico Casanegra & Asociados" />
+        <meta name="twitter:title" content="Derecho Inmobiliario en Córdoba | Estudio Jurídico Casanegra &amp; Asociados" />
         <meta
           name="twitter:description"
           content="Asesoramiento integral en régimen jurídico de los inmuebles y en urbanizaciones y barrios cerrados en Córdoba."

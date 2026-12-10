@@ -1,11 +1,26 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { Calendar, ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+
+const FAQS = [
+  {
+    q: '¿Qué temas abordan los artículos y publicaciones del estudio?',
+    a: 'Reúnen análisis normativos, doctrina y reseñas de jurisprudencia sobre derecho administrativo y expropiaciones, derecho aduanero (como la tasa de estadística), defensa del consumidor, derecho laboral, derecho digital, arbitraje y DeFi, derecho electoral y ciudadanía por inversión.'
+  },
+  {
+    q: '¿Quiénes escriben o firman los análisis jurídicos publicados?',
+    a: 'Las publicaciones y comentarios doctrinales corresponden principalmente al Dr. Francisco José Casanegra —abogado y magíster en Derecho Administrativo— junto con aportes y reseñas vinculadas a la práctica del Estudio Jurídico Casanegra & Asociados en Córdoba.'
+  },
+  {
+    q: '¿Las publicaciones del sitio constituyen asesoramiento legal para un caso concreto?',
+    a: 'No. Tienen fines informativos y de análisis jurídico general; cada situación particular, expediente o reclamo requiere una evaluación específica según la normativa vigente y las circunstancias del caso.'
+  }
+];
 
 function ArticulosPage() {
   const articles = [
@@ -19,7 +34,7 @@ function ArticulosPage() {
       date: '27 Nov 2026'
     },
     {
-      slug: '/articulos/fallo-alianza-frente-civico-instituciones-democraticas', // O el link al PDF/Drive donde lo alojes
+      slug: '/articulos/fallo-alianza-frente-civico-instituciones-democraticas',
       isCustomLink: true,
       title: 'El fallo «Alianza Frente Cívico»: Garantía para el funcionamiento de las instituciones democráticas',
       excerpt:
@@ -103,10 +118,46 @@ function ArticulosPage() {
     }
   ];
 
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': 'https://estudiocasanegra.com/articulos#collection',
+    name: 'Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra & Asociados',
+    description:
+      'Artículos, análisis jurídicos y publicaciones del Estudio Jurídico Casanegra & Asociados sobre derecho aduanero, administrativo, ambiental, urbanístico, minero, migratorio e inversiones.',
+    url: 'https://estudiocasanegra.com/articulos',
+    provider: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: articles.map((article, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: article.title,
+        url: `https://estudiocasanegra.com${article.isCustomLink ? article.slug : `/articulos/${article.slug}`}`
+      }))
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/articulos#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
-        <title>Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra & Asociados</title>
+        <title>Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra &amp; Asociados</title>
 
         <meta
           name="description"
@@ -120,7 +171,7 @@ function ArticulosPage() {
 
         <meta
           property="og:title"
-          content="Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra & Asociados"
+          content="Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra &amp; Asociados"
         />
 
         <meta
@@ -144,7 +195,7 @@ function ArticulosPage() {
 
         <meta
           property="og:site_name"
-          content="Estudio Jurídico Casanegra & Asociados"
+          content="Estudio Jurídico Casanegra &amp; Asociados"
         />
 
         <meta
@@ -159,7 +210,7 @@ function ArticulosPage() {
 
         <meta
           name="twitter:title"
-          content="Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra & Asociados"
+          content="Artículos y Publicaciones Jurídicas | Estudio Jurídico Casanegra &amp; Asociados"
         />
 
         <meta
@@ -170,6 +221,9 @@ function ArticulosPage() {
           name="twitter:image"
           content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif"
         />
+
+        <script type="application/ld+json">{JSON.stringify(collectionSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -233,6 +287,32 @@ function ArticulosPage() {
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+      <section id="preguntas-frecuentes" className="section-spacing bg-muted/30 border-t border-border/50 scroll-mt-32">
+        <div className="container-custom max-w-4xl">
+          <h2 className="text-3xl font-serif text-primary text-center mb-10">
+            Preguntas Frecuentes
+          </h2>
+
+          <div className="space-y-4">
+            {FAQS.map((faq, idx) => (
+              <details
+                key={idx}
+                className="group bg-card border border-border rounded-2xl p-6 transition-all"
+              >
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                  <span>{faq.q}</span>
+                  <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

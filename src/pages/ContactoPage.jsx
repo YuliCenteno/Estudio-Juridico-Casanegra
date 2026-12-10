@@ -1,19 +1,78 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ContactForm from '@/components/ContactForm';
 
+const FAQS = [
+  {
+    q: '¿Cómo puedo coordinar una consulta jurídica con el estudio?',
+    a: 'Podés enviar tu consulta a través del formulario de esta página, comunicarte por teléfono o correo electrónico, o escribirnos mediante el botón de WhatsApp indicando brevemente el tema y la urgencia del caso.'
+  },
+  {
+    q: '¿Qué información conviene adelantar en el primer mensaje?',
+    a: 'Es útil indicar el área involucrada (por ejemplo, derecho administrativo, inmobiliario, migratorio, ciudadanía, consumo, inversiones o aduanero), si existe un expediente, plazo o intimación en curso y la localidad donde se desarrolla el asunto.'
+  },
+  {
+    q: '¿En qué horario y modalidad se gestionan las consultas?',
+    a: 'La atención se organiza de lunes a viernes de 9:00 a 18:00 hs, coordinando tanto gestiones presenciales como consultas a distancia según el tipo de trámite o asesoramiento requerido.'
+  }
+];
+
 function ContactoPage() {
+  const contactSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    '@id': 'https://estudiocasanegra.com/contacto#contactpage',
+    name: 'Contacto | Casanegra & Asociados',
+    description:
+      'Contacte a nuestro estudio jurídico para solicitar asesoramiento en derecho administrativo, ambiental, construcción, minero y urbanístico.',
+    url: 'https://estudiocasanegra.com/contacto',
+    about: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/contacto#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
-        <title>Contacto | Casanegra & Asociados</title>
+        <title>Contacto | Casanegra &amp; Asociados</title>
         <meta name="description" content="Contacte a nuestro estudio jurídico para solicitar asesoramiento en derecho administrativo, ambiental, construcción, minero y urbanístico." />
+        <link rel="canonical" href="https://estudiocasanegra.com/contacto" />
+
+        <meta property="og:title" content="Contacto | Casanegra &amp; Asociados" />
+        <meta property="og:description" content="Contacte a nuestro estudio jurídico para solicitar asesoramiento en derecho administrativo, ambiental, construcción, minero y urbanístico." />
+        <meta property="og:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+        <meta property="og:url" content="https://estudiocasanegra.com/contacto" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:locale" content="es_AR" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Contacto | Casanegra &amp; Asociados" />
+        <meta name="twitter:description" content="Contacte a nuestro estudio jurídico para solicitar asesoramiento en derecho administrativo, ambiental, construcción, minero y urbanístico." />
+        <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+
+        <script type="application/ld+json">{JSON.stringify(contactSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -105,6 +164,30 @@ function ContactoPage() {
                 />
               </div>
             </motion.div>
+          </div>
+
+          {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+          <div id="preguntas-frecuentes" className="mt-16 pt-12 border-t border-border/50 max-w-4xl mx-auto scroll-mt-24">
+            <h2 className="text-3xl font-serif text-primary text-center mb-8">
+              Preguntas Frecuentes
+            </h2>
+
+            <div className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-card border border-border/70 rounded-2xl p-5 transition-all"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

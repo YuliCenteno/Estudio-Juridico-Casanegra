@@ -1,16 +1,76 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
+const FAQS = [
+  {
+    q: '¿En qué áreas técnicas se enfoca la práctica desarrollada en esta sección?',
+    a: 'El enfoque destaca el asesoramiento en Derecho Ambiental (evaluaciones de impacto, pasivos ambientales y litigios), Derecho Urbanístico (zonificación, ordenamiento territorial y permisos de obra) y Derecho Minero (concesiones, servidumbres y contratos mineros), articulado con la práctica general del estudio.'
+  },
+  {
+    q: '¿Cuál es el enfoque del estudio frente a proyectos de inversión y desarrollo territorial?',
+    a: 'Buscamos brindar seguridad jurídica combinando el análisis normativo con el impacto real en el territorio y el cumplimiento regulatorio, promoviendo estrategias preventivas y soluciones sostenibles.'
+  },
+  {
+    q: '¿Cómo iniciar una consulta sobre un proyecto ambiental, urbanístico o minero?',
+    a: 'Podés comunicarte a través de la sección de contacto o por WhatsApp para exponer el alcance del proyecto o controversia y coordinar una revisión preliminar.'
+  }
+];
+
 function SobreNosotrosPage() {
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': 'https://estudiocasanegra.com/sobre-nosotros#aboutpage',
+    name: 'Sobre Nosotros | Estudio Jurídico Casanegra & Asociados',
+    description:
+      'Conozca nuestra historia, misión y el equipo de expertos en derecho ambiental, urbanístico y minero.',
+    url: 'https://estudiocasanegra.com/sobre-nosotros',
+    about: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/sobre-nosotros#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
-        <title>Sobre Nosotros | Estudio Jurídico Ambiental & Minero</title>
+        <title>Sobre Nosotros | Estudio Jurídico Casanegra &amp; Asociados</title>
         <meta name="description" content="Conozca nuestra historia, misión y el equipo de expertos en derecho ambiental, urbanístico y minero." />
+        <link rel="canonical" href="https://estudiocasanegra.com/sobre-nosotros" />
+
+        <meta property="og:title" content="Sobre Nosotros | Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:description" content="Conozca nuestra historia, misión y el equipo de expertos en derecho ambiental, urbanístico y minero." />
+        <meta property="og:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+        <meta property="og:url" content="https://estudiocasanegra.com/sobre-nosotros" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:locale" content="es_AR" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Sobre Nosotros | Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta name="twitter:description" content="Conozca nuestra historia, misión y el equipo de expertos en derecho ambiental, urbanístico y minero." />
+        <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+
+        <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -84,6 +144,32 @@ function SobreNosotrosPage() {
                 </ul>
               </div>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+      <section id="preguntas-frecuentes" className="section-spacing bg-muted/30 border-t border-border/50 scroll-mt-24">
+        <div className="container-custom max-w-4xl">
+          <h2 className="text-3xl font-serif text-primary text-center mb-10">
+            Preguntas Frecuentes
+          </h2>
+
+          <div className="space-y-4">
+            {FAQS.map((faq, idx) => (
+              <details
+                key={idx}
+                className="group bg-card border border-border rounded-2xl p-6 transition-all"
+              >
+                <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                  <span>{faq.q}</span>
+                  <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

@@ -1,17 +1,76 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
-import { ShieldCheck, History, Target } from 'lucide-react';
+import { ShieldCheck, History, Target, ChevronDown } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
+const FAQS = [
+  {
+    q: '¿Cuál es el origen y la trayectoria del Estudio Jurídico Casanegra & Asociados?',
+    a: 'La firma nació en Córdoba con un enfoque especializado en áreas donde convergen el sector público y el privado —como derecho administrativo, ambiental, de la construcción y urbanístico—, ampliando su práctica hacia derecho migratorio, ciudadanías e inversiones.'
+  },
+  {
+    q: '¿Cuál es la misión y los valores que guían el trabajo del estudio?',
+    a: 'Brindar seguridad y previsibilidad jurídica a personas, empresas e inversores mediante excelencia técnica, compromiso ético y visión integral en la planificación y defensa de cada asunto.'
+  },
+  {
+    q: '¿Cómo puedo consultar al estudio sobre un proyecto o situación legal?',
+    a: 'Podés comunicarte a través de la sección de contacto o mediante el botón de WhatsApp del sitio para coordinar una consulta inicial y analizar el caso.'
+  }
+];
+
 function AboutPage() {
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': 'https://estudiocasanegra.com/sobre-la-firma#aboutpage',
+    name: 'Sobre Nosotros | Casanegra & Asociados',
+    description:
+      'Conozca la historia, misión y equipo de Estudio Jurídico Casanegra & Asociados.',
+    url: 'https://estudiocasanegra.com/sobre-la-firma',
+    about: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/sobre-la-firma#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
-        <title>Sobre Nosotros | Casanegra & Asociados</title>
+        <title>Sobre Nosotros | Casanegra &amp; Asociados</title>
         <meta name="description" content="Conozca la historia, misión y equipo de Estudio Jurídico Casanegra & Asociados." />
+        <link rel="canonical" href="https://estudiocasanegra.com/sobre-la-firma" />
+
+        <meta property="og:title" content="Sobre Nosotros | Casanegra &amp; Asociados" />
+        <meta property="og:description" content="Conozca la historia, misión y equipo de Estudio Jurídico Casanegra & Asociados." />
+        <meta property="og:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+        <meta property="og:url" content="https://estudiocasanegra.com/sobre-la-firma" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Estudio Jurídico Casanegra &amp; Asociados" />
+        <meta property="og:locale" content="es_AR" />
+
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Sobre Nosotros | Casanegra &amp; Asociados" />
+        <meta name="twitter:description" content="Conozca la historia, misión y equipo de Estudio Jurídico Casanegra & Asociados." />
+        <meta name="twitter:image" content="https://res.cloudinary.com/crwsvgt8/image/upload/v1787164743/photo-1558052643-9a9e9ea8e50a.avif" />
+
+        <script type="application/ld+json">{JSON.stringify(aboutSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -51,7 +110,7 @@ function AboutPage() {
                 </div>
                 <div className="space-y-4 text-muted-foreground leading-relaxed text-lg">
                   <p>
-                    Fundado con la convicción de que el ejercicio del derecho exige un nivel de especialización cada vez mayor, <strong>Estudio Jurídico Casanegra & Asociados</strong> nació en Córdoba para brindar respuestas precisas a problemas jurídicos complejos.
+                    Fundado con la convicción de que el ejercicio del derecho exige un nivel de especialización cada vez mayor, <strong>Estudio Jurídico Casanegra &amp; Asociados</strong> nació en Córdoba para brindar respuestas precisas a problemas jurídicos complejos.
                   </p>
                   <p>
                     A lo largo de los años, nos hemos consolidado como un referente regional en áreas críticas donde convergen el sector público y privado, como el derecho administrativo, ambiental, de la construcción y urbanístico. Nuestra expansión hacia el derecho migratorio y las inversiones internacionales responde a las necesidades globales de nuestros clientes.
@@ -96,6 +155,30 @@ function AboutPage() {
               </div>
             </motion.div>
 
+          </div>
+
+          {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+          <div id="preguntas-frecuentes" className="mt-16 pt-12 border-t border-border/60 max-w-4xl mx-auto scroll-mt-24">
+            <h2 className="text-3xl font-serif text-primary text-center mb-8">
+              Preguntas Frecuentes
+            </h2>
+
+            <div className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-card border border-border rounded-2xl p-6 transition-all"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    {faq.a}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

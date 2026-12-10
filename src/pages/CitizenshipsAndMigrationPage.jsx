@@ -2,10 +2,34 @@ import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
-import { Check, Globe, Plane, Shield, Ticket, Briefcase, Landmark } from 'lucide-react';
+import {
+  Check,
+  Globe,
+  Plane,
+  Shield,
+  Ticket,
+  Briefcase,
+  Landmark,
+  ChevronDown
+} from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+
+const FAQS = [
+  {
+    q: '¿Qué gestiones realizan en materia de ciudadanía italiana y ciudadanía española?',
+    a: 'En ciudadanía italiana acompañamos el trámite de reconocimiento, gestión en Fast It, inscripción en AIRE, actualización de estado civil, trámites para hijos menores o nietos y procesos o reclamos por falta de turno; en ciudadanía española asistimos con inscripciones de menores y mayores, pasaporte, búsqueda de actas en España, legalización y apostillado, y opciones vinculadas a la Ley de Memoria Democrática.'
+  },
+  {
+    q: '¿Qué trámites de migraciones y residencias atienden desde Córdoba?',
+    a: 'Asesoramos en residencias argentinas (precaria, temporaria y permanente para extranjeros en Argentina) y en gestiones vinculadas a visas y autorizaciones de viaje como visas para Estados Unidos, ETIAS, UK Visa, ESTA y visas de inversor extranjero.'
+  },
+  {
+    q: '¿Qué documentación y pasos iniciales conviene revisar antes de empezar?',
+    a: 'Conviene reunir los datos y actas disponibles del familiar o del solicitante —según el trámite consular o migratorio— para verificar requisitos vigentes, plazos, apostillados y la estrategia más adecuada antes de iniciar presentaciones.'
+  }
+];
 
 function CitizenshipsAndMigrationPage() {
   const location = useLocation();
@@ -52,6 +76,43 @@ function CitizenshipsAndMigrationPage() {
     { icon: Briefcase, title: 'Inversiones Extranjeras', desc: 'Estructuración legal para la obtención de visas de inversor extranjero en distintos países.' }
   ];
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': 'https://estudiocasanegra.com/ciudadanias-migratorio#service',
+    name: 'Ciudadanías y Derecho Migratorio en Córdoba',
+    serviceType: [
+      'Ciudadanía italiana',
+      'Ciudadanía española',
+      'Residencias argentinas y derecho migratorio',
+      'Visas y autorizaciones de viaje'
+    ],
+    description:
+      'Asesoramiento especializado en ciudadanía italiana, ciudadanía española, migraciones, residencias argentinas y visas. Estudio Jurídico Casanegra en Córdoba, Argentina.',
+    url: 'https://estudiocasanegra.com/ciudadanias-migratorio',
+    provider: {
+      '@id': 'https://estudiocasanegra.com/#legalservice'
+    },
+    areaServed: {
+      '@type': 'AdministrativeArea',
+      name: 'Provincia de Córdoba, Argentina'
+    }
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://estudiocasanegra.com/ciudadanias-migratorio#faq',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.a
+      }
+    }))
+  };
+
   return (
     <>
       <Helmet>
@@ -71,6 +132,9 @@ function CitizenshipsAndMigrationPage() {
         <meta name="twitter:title" content="Ciudadanía Italiana, Española y Migraciones | Estudio Jurídico Casanegra" />
         <meta name="twitter:description" content="Asesoramiento especializado en ciudadanía italiana, ciudadanía española, migraciones, residencias argentinas y visas. Estudio Jurídico Casanegra en Córdoba, Argentina." />
         <meta name="twitter:image" content="https://images.unsplash.com/photo-1558052643-9a9e9ea8e50a?q=80&w=2000&auto=format&fit=crop" />
+
+        <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+        <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
       </Helmet>
 
       <Header />
@@ -204,6 +268,32 @@ function CitizenshipsAndMigrationPage() {
                   <h3 className="text-xl font-serif text-foreground mb-3 group-hover:text-primary transition-colors">{item.title}</h3>
                   <p className="text-muted-foreground leading-relaxed font-light">{item.desc}</p>
                 </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* PREGUNTAS FRECUENTES (GEO / LLMO) */}
+        <section id="preguntas-frecuentes" className="section-spacing bg-muted/30 border-t border-border/50 scroll-mt-20">
+          <div className="container-custom max-w-4xl">
+            <h2 className="text-3xl font-serif text-primary text-center mb-10">
+              Preguntas Frecuentes
+            </h2>
+
+            <div className="space-y-4">
+              {FAQS.map((faq, idx) => (
+                <details
+                  key={idx}
+                  className="group bg-card border border-border rounded-2xl p-6 transition-all"
+                >
+                  <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-medium text-foreground text-base md:text-lg">
+                    <span>{faq.q}</span>
+                    <ChevronDown className="w-5 h-5 text-primary shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-4 text-muted-foreground leading-relaxed font-light text-sm md:text-base">
+                    {faq.a}
+                  </p>
+                </details>
               ))}
             </div>
           </div>
