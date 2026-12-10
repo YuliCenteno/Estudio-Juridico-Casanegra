@@ -5,8 +5,7 @@
 ## Información del estudio
 
 - Dirección: José Gigena 2058, Córdoba, Argentina
-- Teléfono: +54 351 650 6222
-- Teléfono alternativo: +54 351 201 6540
+- Teléfono: +54 351 201 6540
 - Correo electrónico: secretaria@estudiocasanegra.com
 
 ## Páginas principales
